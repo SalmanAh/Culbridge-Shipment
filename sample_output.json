@@ -1,0 +1,110 @@
+{
+  "case_1_expected_pass": {
+    "shipment_id": "CLB-2026-001",
+    "product": "sesame seeds",
+    "destination": "rotterdam",
+    "overall_status": "PASS",
+    "total_rules_checked": 5,
+    "total_flags": 0,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1207 40 90 correctly matches product type 'sesame seeds'."
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2026-12-31."
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement."
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'SGS Nigeria Limited' is a recognised ISO/IEC 17025 accredited laboratory."
+      },
+      {
+        "rule": "Port-Specific Rules",
+        "status": "PASS",
+        "reason": "All port-specific requirements for 'rotterdam' are satisfied."
+      }
+    ],
+    "summary": "All checks passed. Shipment is cleared for departure."
+  },
+  "case_2_expected_flag": {
+    "shipment_id": "CLB-2026-002",
+    "product": "sesame seeds",
+    "destination": "rotterdam",
+    "overall_status": "FLAG",
+    "total_rules_checked": 5,
+    "total_flags": 4,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "FLAG",
+        "reason": "HS code 1804 00 00 does not match product type 'sesame seeds'. Expected one of: ['1207409000', '120740900', '1207 40 90']."
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "FLAG",
+        "reason": "Phytosanitary certificate expired on 2025-01-15. An up-to-date certificate is required."
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "FLAG",
+        "reason": "Salmonella detected in lab report. EU regulation mandates complete absence in 25g. Shipment will be rejected or destroyed at port."
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "FLAG",
+        "reason": "'Lagos General Testing Lab' is not recognised as an ISO/IEC 17025 accredited laboratory. Results from non-accredited labs are rejected under Regulation (EU) 2019/1793."
+      },
+      {
+        "rule": "Port-Specific Rules",
+        "status": "PASS",
+        "reason": "All port-specific requirements for 'rotterdam' are satisfied."
+      }
+    ],
+    "summary": "4 issue(s) detected. Shipment must not depart until all flags are resolved."
+  },
+  "case_3_hamburg_flag": {
+    "shipment_id": "CLB-2026-003",
+    "product": "cocoa butter",
+    "destination": "hamburg",
+    "overall_status": "FLAG",
+    "total_rules_checked": 5,
+    "total_flags": 1,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1804 00 00 correctly matches product type 'cocoa butter'."
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2026-10-01."
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement."
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'Bureau Veritas Nigeria' is a recognised ISO/IEC 17025 accredited laboratory."
+      },
+      {
+        "rule": "Port-Specific Rules",
+        "status": "FLAG",
+        "reason": "Destination port 'hamburg' requires a sustainability/traceability certificate for 'cocoa butter'. Document is missing."
+      }
+    ],
+    "summary": "1 issue(s) detected. Shipment must not depart until all flags are resolved."
+  }
+}
