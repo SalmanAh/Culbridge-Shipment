@@ -1,110 +1,478 @@
 {
-  "case_1_expected_pass": {
+  "CLB-2026-001": {
     "shipment_id": "CLB-2026-001",
     "product": "sesame seeds",
-    "destination": "rotterdam",
+    "destination_country": "netherlands",
+    "destination_port": "Rotterdam",
     "overall_status": "PASS",
-    "total_rules_checked": 5,
+    "total_rules_checked": 7,
     "total_flags": 0,
     "rule_results": [
       {
         "rule": "HS Code Match",
         "status": "PASS",
-        "reason": "HS code 1207 40 90 correctly matches product type 'sesame seeds'."
+        "reason": "HS code 1207 40 90 00 correctly matches product type 'sesame seeds'. Normalized: 1207409000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Phytosanitary Certificate",
         "status": "PASS",
-        "reason": "Phytosanitary certificate is present and valid until 2026-12-31."
+        "reason": "Phytosanitary certificate is present and valid until 2026-12-31.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
       },
       {
         "rule": "Salmonella Absence",
         "status": "PASS",
-        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement."
+        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Lab Accreditation",
         "status": "PASS",
-        "reason": "'SGS Nigeria Limited' is a recognised ISO/IEC 17025 accredited laboratory."
+        "reason": "'SGS Nigeria Limited' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: NAFDAC #NAFDAC-LAB-2023-001. Source: https://www.nafdac.gov.ng/accredited-laboratories",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
       },
       {
-        "rule": "Port-Specific Rules",
+        "rule": "Country-Specific Rules",
         "status": "PASS",
-        "reason": "All port-specific requirements for 'rotterdam' are satisfied."
+        "reason": "All country-specific requirements for 'NETHERLANDS' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "PASS",
+        "reason": "Product 'sesame seeds' is not in EUDR scope. No deforestation certificate required.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "All pesticide residue levels are within EU MRL thresholds.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
       }
     ],
     "summary": "All checks passed. Shipment is cleared for departure."
   },
-  "case_2_expected_flag": {
+  "CLB-2026-002": {
     "shipment_id": "CLB-2026-002",
     "product": "sesame seeds",
-    "destination": "rotterdam",
+    "destination_country": "netherlands",
+    "destination_port": "Rotterdam",
     "overall_status": "FLAG",
-    "total_rules_checked": 5,
+    "total_rules_checked": 7,
     "total_flags": 4,
     "rule_results": [
       {
         "rule": "HS Code Match",
         "status": "FLAG",
-        "reason": "HS code 1804 00 00 does not match product type 'sesame seeds'. Expected one of: ['1207409000', '120740900', '1207 40 90']."
+        "reason": "HS code 1804.00.00.00 does not match product type 'sesame seeds'. Expected: 1207409000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Phytosanitary Certificate",
         "status": "FLAG",
-        "reason": "Phytosanitary certificate expired on 2025-01-15. An up-to-date certificate is required."
+        "reason": "Phytosanitary certificate expired on 2025-01-15. An up-to-date certificate is required.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
       },
       {
         "rule": "Salmonella Absence",
         "status": "FLAG",
-        "reason": "Salmonella detected in lab report. EU regulation mandates complete absence in 25g. Shipment will be rejected or destroyed at port."
+        "reason": "Salmonella detected in lab report. EU Regulation 2019/1793 mandates complete absence in 25g. Shipment will be rejected or destroyed at port.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Lab Accreditation",
         "status": "FLAG",
-        "reason": "'Lagos General Testing Lab' is not recognised as an ISO/IEC 17025 accredited laboratory. Results from non-accredited labs are rejected under Regulation (EU) 2019/1793."
+        "reason": "'Lagos General Testing Lab' is not recognised as an ISO/IEC 17025 accredited laboratory. Results from non-accredited labs are rejected under EU Regulation 2019/1793.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
       },
       {
-        "rule": "Port-Specific Rules",
+        "rule": "Country-Specific Rules",
         "status": "PASS",
-        "reason": "All port-specific requirements for 'rotterdam' are satisfied."
+        "reason": "All country-specific requirements for 'NETHERLANDS' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "PASS",
+        "reason": "Product 'sesame seeds' is not in EUDR scope. No deforestation certificate required.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "All pesticide residue levels are within EU MRL thresholds.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
       }
     ],
     "summary": "4 issue(s) detected. Shipment must not depart until all flags are resolved."
   },
-  "case_3_hamburg_flag": {
+  "CLB-2026-003": {
     "shipment_id": "CLB-2026-003",
     "product": "cocoa butter",
-    "destination": "hamburg",
+    "destination_country": "germany",
+    "destination_port": "Hamburg",
     "overall_status": "FLAG",
-    "total_rules_checked": 5,
+    "total_rules_checked": 7,
+    "total_flags": 2,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1804000000 correctly matches product type 'cocoa butter'. Normalized: 1804000000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2026-10-01.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Salmonella testing not required for 'cocoa butter'.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'Bureau Veritas Nigeria' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: NAFDAC #NAFDAC-LAB-2023-008. Source: https://www.nafdac.gov.ng/accredited-laboratories",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Country-Specific Rules",
+        "status": "FLAG",
+        "reason": "Destination country 'GERMANY' requires a sustainability/traceability certificate for 'cocoa butter'. Document is missing.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "FLAG",
+        "reason": "Product 'cocoa butter' is in EUDR scope and requires a deforestation-free certificate. Certificate is missing. Required under EU Regulation 2023/1115.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "No pesticide residue data in lab report. MRL check skipped.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
+      }
+    ],
+    "summary": "2 issue(s) detected. Shipment must not depart until all flags are resolved."
+  },
+  "CLB-2026-004": {
+    "shipment_id": "CLB-2026-004",
+    "product": "cocoa beans",
+    "destination_country": "germany",
+    "destination_port": "Hamburg",
+    "overall_status": "FLAG",
+    "total_rules_checked": 7,
     "total_flags": 1,
     "rule_results": [
       {
         "rule": "HS Code Match",
         "status": "PASS",
-        "reason": "HS code 1804 00 00 correctly matches product type 'cocoa butter'."
+        "reason": "HS code 1801 00 00 00 correctly matches product type 'cocoa beans'. Normalized: 1801000000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Phytosanitary Certificate",
         "status": "PASS",
-        "reason": "Phytosanitary certificate is present and valid until 2026-10-01."
+        "reason": "Phytosanitary certificate is present and valid until 2027-03-15.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
       },
       {
         "rule": "Salmonella Absence",
         "status": "PASS",
-        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement."
+        "reason": "Salmonella testing not required for 'cocoa beans'.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
       },
       {
         "rule": "Lab Accreditation",
         "status": "PASS",
-        "reason": "'Bureau Veritas Nigeria' is a recognised ISO/IEC 17025 accredited laboratory."
+        "reason": "'Intertek Nigeria' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: ILAC #ILAC-NG-2022-045. Source: https://ilac.org/signatory-search/",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
       },
       {
-        "rule": "Port-Specific Rules",
+        "rule": "Country-Specific Rules",
+        "status": "PASS",
+        "reason": "All country-specific requirements for 'GERMANY' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
         "status": "FLAG",
-        "reason": "Destination port 'hamburg' requires a sustainability/traceability certificate for 'cocoa butter'. Document is missing."
+        "reason": "Product 'cocoa beans' is in EUDR scope and requires a deforestation-free certificate. Certificate is missing. Required under EU Regulation 2023/1115.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "No pesticide residue data in lab report. MRL check skipped.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
       }
     ],
     "summary": "1 issue(s) detected. Shipment must not depart until all flags are resolved."
+  },
+  "CLB-2026-005": {
+    "shipment_id": "CLB-2026-005",
+    "product": "sesame seeds",
+    "destination_country": "belgium",
+    "destination_port": "Antwerp",
+    "overall_status": "FLAG",
+    "total_rules_checked": 7,
+    "total_flags": 1,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1207409000 correctly matches product type 'sesame seeds'. Normalized: 1207409000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2026-08-20.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'ALS Global Nigeria' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: ILAC #ILAC-NG-2021-032. Source: https://ilac.org/signatory-search/",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Country-Specific Rules",
+        "status": "PASS",
+        "reason": "All country-specific requirements for 'BELGIUM' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "PASS",
+        "reason": "Product 'sesame seeds' is not in EUDR scope. No deforestation certificate required.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "FLAG",
+        "reason": "Pesticide residue levels exceed EU MRL thresholds: glyphosate: 0.08 mg/kg (limit: 0.05 mg/kg), chlorpyrifos: 0.02 mg/kg (limit: 0.01 mg/kg). Shipment will be rejected under EU Regulation 396/2005.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
+      }
+    ],
+    "summary": "1 issue(s) detected. Shipment must not depart until all flags are resolved."
+  },
+  "CLB-2026-006": {
+    "shipment_id": "CLB-2026-006",
+    "product": "palm oil",
+    "destination_country": "france",
+    "destination_port": "Le Havre",
+    "overall_status": "PASS",
+    "total_rules_checked": 7,
+    "total_flags": 0,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1511100000 correctly matches product type 'palm oil'. Normalized: 1511100000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2026-11-30.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Salmonella testing not required for 'palm oil'.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'TÜV Rheinland Nigeria' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: DAkkS #D-PL-14082-01-00. Source: https://www.dakks.de/en/content/accredited-bodies",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Country-Specific Rules",
+        "status": "PASS",
+        "reason": "All country-specific requirements for 'FRANCE' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "PASS",
+        "reason": "EUDR deforestation-free certificate is present for 'palm oil'.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "No pesticide residue data in lab report. MRL check skipped.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
+      }
+    ],
+    "summary": "All checks passed. Shipment is cleared for departure."
+  },
+  "CLB-2026-007": {
+    "shipment_id": "CLB-2026-007",
+    "product": "groundnuts",
+    "destination_country": "germany",
+    "destination_port": "Bremerhaven",
+    "overall_status": "PASS",
+    "total_rules_checked": 7,
+    "total_flags": 0,
+    "rule_results": [
+      {
+        "rule": "HS Code Match",
+        "status": "PASS",
+        "reason": "HS code 1202 42 00 00 correctly matches product type 'groundnuts'. Normalized: 1202420000.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Phytosanitary Certificate",
+        "status": "PASS",
+        "reason": "Phytosanitary certificate is present and valid until 2027-01-10.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "Salmonella Absence",
+        "status": "PASS",
+        "reason": "Lab report confirms Salmonella absent in 25g sample. Meets EU zero-tolerance requirement.",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Lab Accreditation",
+        "status": "PASS",
+        "reason": "'SGS Nigeria Limited' is a recognised ISO/IEC 17025:2017 accredited laboratory. Accreditation: NAFDAC #NAFDAC-LAB-2023-001. Source: https://www.nafdac.gov.ng/accredited-laboratories",
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
+      },
+      {
+        "rule": "Country-Specific Rules",
+        "status": "PASS",
+        "reason": "All country-specific requirements for 'GERMANY' are satisfied.",
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      {
+        "rule": "EUDR Deforestation-Free Compliance",
+        "status": "PASS",
+        "reason": "Product 'groundnuts' is not in EUDR scope. No deforestation certificate required.",
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      {
+        "rule": "Maximum Residue Level (MRL) Compliance",
+        "status": "PASS",
+        "reason": "All pesticide residue levels are within EU MRL thresholds.",
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
+      }
+    ],
+    "summary": "All checks passed. Shipment is cleared for departure."
   }
 }

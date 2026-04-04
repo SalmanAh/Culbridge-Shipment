@@ -1,0 +1,33 @@
+{
+  "shipment_id": "CLB-2026-SAMPLE",
+  "product_type": "sesame seeds",
+  "hs_code": "1207 40 90 00",
+  "origin_country": "Nigeria",
+  "destination_country": "netherlands",
+  "destination_port": "Rotterdam",
+  "documents": {
+    "phytosanitary_certificate": {
+      "present": true,
+      "expiry_date": "2026-12-31"
+    },
+    "lab_report": {
+      "present": true,
+      "salmonella_result": "absent",
+      "issuing_lab": "SGS Nigeria Limited",
+      "pesticide_residues": {
+        "glyphosate": 0.03,
+        "chlorpyrifos": 0.005,
+        "cypermethrin": 0.2
+      }
+    },
+    "certificate_of_origin": {
+      "present": true
+    },
+    "eudr_certificate": {
+      "present": false
+    },
+    "sustainability_certificate": {
+      "present": false
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "labs": [
+    {
+      "name": "SGS Nigeria Limited",
+      "accreditation_body": "NAFDAC",
+      "accreditation_number": "NAFDAC-LAB-2023-001",
+      "country": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/accredited-laboratories",
+      "iso_standard": "ISO/IEC 17025:2017"
+    },
+    {
+      "name": "Intertek Nigeria",
+      "accreditation_body": "ILAC",
+      "accreditation_number": "ILAC-NG-2022-045",
+      "country": "Nigeria",
+      "source_url": "https://ilac.org/signatory-search/",
+      "iso_standard": "ISO/IEC 17025:2017"
+    },
+    {
+      "name": "Bureau Veritas Nigeria",
+      "accreditation_body": "NAFDAC",
+      "accreditation_number": "NAFDAC-LAB-2023-008",
+      "country": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/accredited-laboratories",
+      "iso_standard": "ISO/IEC 17025:2017"
+    },
+    {
+      "name": "TÜV Rheinland Nigeria",
+      "accreditation_body": "DAkkS",
+      "accreditation_number": "D-PL-14082-01-00",
+      "country": "Nigeria",
+      "source_url": "https://www.dakks.de/en/content/accredited-bodies",
+      "iso_standard": "ISO/IEC 17025:2017"
+    },
+    {
+      "name": "ALS Global Nigeria",
+      "accreditation_body": "ILAC",
+      "accreditation_number": "ILAC-NG-2021-032",
+      "country": "Nigeria",
+      "source_url": "https://ilac.org/signatory-search/",
+      "iso_standard": "ISO/IEC 17025:2017"
+    },
+    {
+      "name": "NAFDAC Accredited Lab Lagos",
+      "accreditation_body": "NAFDAC",
+      "accreditation_number": "NAFDAC-LAB-2022-015",
+      "country": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/accredited-laboratories",
+      "iso_standard": "ISO/IEC 17025:2017"
+    }
+  ]
+}

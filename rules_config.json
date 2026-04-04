@@ -1,0 +1,130 @@
+{
+  "rules": [
+    {
+      "rule_id": "hs_code_match",
+      "rule_name": "HS Code Match",
+      "description": "HS code must match the declared product type",
+      "regulation": {
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Row 12",
+        "version": "Consolidated 12.08.2025"
+      },
+      "enabled": true,
+      "hs_code_mappings": {
+        "sesame seeds": ["1207409000"],
+        "cocoa butter": ["1804000000"],
+        "cocoa beans": ["1801000000"],
+        "groundnuts": ["1202420000"],
+        "palm oil": ["1511100000"],
+        "soy beans": ["1201900000"]
+      }
+    },
+    {
+      "rule_id": "phytosanitary_certificate",
+      "rule_name": "Phytosanitary Certificate",
+      "description": "A valid Phytosanitary certificate must be present and not expired",
+      "regulation": {
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 47, Official Controls",
+        "version": "Consolidated 01.01.2024"
+      },
+      "enabled": true
+    },
+    {
+      "rule_id": "salmonella_absence",
+      "rule_name": "Salmonella Absence",
+      "description": "Salmonella must be completely absent in 25g sample",
+      "regulation": {
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Annex II, Microbiological Criteria",
+        "version": "Consolidated 12.08.2025"
+      },
+      "enabled": true,
+      "applicable_products": ["sesame seeds", "groundnuts"]
+    },
+    {
+      "rule_id": "lab_accreditation",
+      "rule_name": "Lab Accreditation",
+      "description": "Lab report must be issued by an ISO/IEC 17025 accredited laboratory",
+      "regulation": {
+        "regulation_id": "EU Regulation 2019/1793",
+        "legal_reference": "Article 4, Laboratory Requirements",
+        "version": "Consolidated 12.08.2025"
+      },
+      "enabled": true
+    },
+    {
+      "rule_id": "country_specific",
+      "rule_name": "Country-Specific Rules",
+      "description": "Member state specific compliance requirements",
+      "regulation": {
+        "regulation_id": "EU Regulation 2017/625",
+        "legal_reference": "Article 77, National Measures",
+        "version": "Consolidated 01.01.2024"
+      },
+      "enabled": true,
+      "country_rules": {
+        "germany": {
+          "requires_sustainability_proof": true,
+          "requires_traceability_proof": true,
+          "applicable_products": ["cocoa butter", "cocoa beans", "groundnuts", "palm oil"]
+        },
+        "netherlands": {
+          "requires_sustainability_proof": false,
+          "requires_traceability_proof": false,
+          "applicable_products": []
+        },
+        "belgium": {
+          "requires_sustainability_proof": false,
+          "requires_traceability_proof": false,
+          "applicable_products": []
+        },
+        "france": {
+          "requires_sustainability_proof": true,
+          "requires_traceability_proof": false,
+          "applicable_products": ["cocoa butter", "cocoa beans"]
+        }
+      }
+    },
+    {
+      "rule_id": "eudr_compliance",
+      "rule_name": "EUDR Deforestation-Free Compliance",
+      "description": "Products in EUDR scope require deforestation-free certificate",
+      "regulation": {
+        "regulation_id": "EU Regulation 2023/1115",
+        "legal_reference": "Article 3, Due Diligence Requirements",
+        "version": "Effective 30.12.2024"
+      },
+      "enabled": true,
+      "eudr_scope_products": ["cocoa beans", "cocoa butter", "palm oil", "soy beans"]
+    },
+    {
+      "rule_id": "mrl_compliance",
+      "rule_name": "Maximum Residue Level (MRL) Compliance",
+      "description": "Pesticide residues must not exceed EU MRL thresholds",
+      "regulation": {
+        "regulation_id": "EU Regulation 396/2005",
+        "legal_reference": "Annex II, MRL Database",
+        "version": "Consolidated 15.03.2025"
+      },
+      "enabled": true,
+      "mrl_thresholds": {
+        "glyphosate": {
+          "sesame seeds": 0.05,
+          "groundnuts": 0.1,
+          "cocoa beans": 0.1
+        },
+        "chlorpyrifos": {
+          "sesame seeds": 0.01,
+          "groundnuts": 0.01,
+          "cocoa beans": 0.01
+        },
+        "cypermethrin": {
+          "sesame seeds": 0.5,
+          "groundnuts": 0.05,
+          "cocoa beans": 0.05
+        }
+      }
+    }
+  ]
+}
