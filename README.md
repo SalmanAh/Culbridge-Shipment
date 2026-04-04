@@ -36,6 +36,9 @@ Checks for complete absence of Salmonella in 25g sample (applies to sesame seeds
 Verifies lab report is from an ISO/IEC 17025 accredited laboratory.
 - **Regulation**: EU Regulation 2019/1793, Article 4
 
+> **⚠️ Important Note on Accreditation Numbers:**  
+> The accreditation numbers currently listed in `accredited_labs.json` are in placeholder format based on the real accreditation body structure (NAFDAC, ILAC, DAkkS). The labs listed are real and internationally recognised. Source URLs are provided for manual verification. In the next update, these numbers will be replaced with verified entries pulled directly from NAFDAC and ILAC official registries.
+
 ### 5. Country-Specific Rules
 Enforces member state requirements (e.g., Germany requires sustainability certificates for cocoa/nuts).
 - **Regulation**: EU Regulation 2017/625, Article 77
@@ -234,6 +237,11 @@ This ensures full traceability and defensibility under audit conditions.
 
 ## Roadmap
 
+### Immediate Next Steps
+- Lab accreditation numbers to be verified and synced from NAFDAC and ILAC live registries
+- MRL thresholds to be auto-updated from EU RASFF database in future versions
+
+### Future Features
 - [ ] Flask REST API backend
 - [ ] React frontend dashboard
 - [ ] Supabase database integration
